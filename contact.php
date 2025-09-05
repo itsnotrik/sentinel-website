@@ -96,7 +96,7 @@
                     }
                 }
                 ?>
-                <form class="contact-form" action="process-contact-backup.php" method="POST">
+                <form class="contact-form" action="process-contact.php" method="POST">
                     <div class="form-group">
                         <label for="name">Name *</label>
                         <div class="name-fields">
@@ -151,9 +151,7 @@
 
     <!-- Floating Icons -->
     <div class="floating-icons">
-        <div class="chat-icon">
-            <i class="fas fa-user-md"></i>
-        </div>
+        
         <div class="privacy-icon">
             <i class="fas fa-sync-alt"></i>
             <span>Privacy - Terms</span>

@@ -143,6 +143,9 @@
     <!-- Timeline Section -->
     <section class="timeline-section">
         <div class="about-container">
+            <div class="timeline-header">
+                <h2 class="timeline-title">SENTINEL INTEGRATED SECURITY SERVICES INC THROUGH THE YEARS</h2>
+            </div>
             <div class="timeline-container">
                 <!-- Timeline Navigation -->
                 <div class="timeline-nav">

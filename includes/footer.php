@@ -97,7 +97,35 @@
         <div class="footer-copyright">
             <p>Copyright © 2025, Sentinel Integrated Security Services Incorporated. All rights reserved.</p>
             <p>Powered by Sentinel Integrated Security Services Inc.</p>
+            <p style="font-size: 0.7rem; margin-top: 0.5rem; opacity: 0.7;">
+                <a href="admin/login.php" style="color: #ccc; text-decoration: none;">Admin Panel</a>
+            </p>
         </div>
     </div>
 </footer>
+
+<!-- Chatbot Widget -->
+<div class="chatbot-widget" aria-live="polite">
+    <button class="chatbot-toggle" aria-label="Open chat">
+        <i class="fas fa-comments"></i>
+    </button>
+    <div class="chatbot-panel" role="dialog" aria-label="Support chat" aria-modal="false">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>Sentinel Assistant</span>
+            </div>
+            <button class="chatbot-close" aria-label="Close chat">&times;</button>
+        </div>
+        <div class="chatbot-messages">
+            <div class="chatbot-msg bot">
+                Hi! I can answer quick questions about our services, careers, and contact info. Type your message below.
+            </div>
+        </div>
+        <div class="chatbot-input-row">
+            <input type="text" class="chatbot-input" placeholder="Type a message..." aria-label="Message" />
+            <button class="chatbot-send" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
 

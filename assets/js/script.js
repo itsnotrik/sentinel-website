@@ -124,6 +124,63 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// Simple Chatbot Widget
+document.addEventListener('DOMContentLoaded', function() {
+    const widget = document.querySelector('.chatbot-widget');
+    if (!widget) return;
+
+    const toggleBtn = widget.querySelector('.chatbot-toggle');
+    const panel = widget.querySelector('.chatbot-panel');
+    const closeBtn = widget.querySelector('.chatbot-close');
+    const input = widget.querySelector('.chatbot-input');
+    const sendBtn = widget.querySelector('.chatbot-send');
+    const messages = widget.querySelector('.chatbot-messages');
+
+    function openPanel() { panel.style.display = 'block'; input.focus(); }
+    function closePanel() { panel.style.display = 'none'; }
+    toggleBtn.addEventListener('click', () => {
+        const isOpen = panel.style.display === 'block';
+        isOpen ? closePanel() : openPanel();
+    });
+    closeBtn.addEventListener('click', closePanel);
+
+    function appendMessage(text, who = 'bot') {
+        const div = document.createElement('div');
+        div.className = `chatbot-msg ${who}`;
+        div.textContent = text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function reply(userText) {
+        const t = userText.toLowerCase();
+        if (!t.trim()) return;
+        // Basic intents
+        if (t.includes('careers') || t.includes('job') || t.includes('apply')) {
+            appendMessage('You can apply on our Careers page. Need the link? Go to CAREERS in the menu.');
+        } else if (t.includes('contact') || t.includes('email') || t.includes('phone')) {
+            appendMessage('Contact us at services@sentinelphils.com or +(632) 8896-4109. You can also see details on the Contact page.');
+        } else if (t.includes('service') || t.includes('security') || t.includes('sentinel')) {
+            appendMessage('We provide human resource support, crisis management, event security, VIP protection, audits, and surveillance. Which one are you interested in?');
+        } else if (t.includes('hello') || t.includes('hi') || t.includes('good')) {
+            appendMessage('Hello! How can I help you today?');
+        } else {
+            appendMessage('Thanks! I have noted your question. For complex inquiries, please message us via the Contact page and our team will respond.');
+        }
+    }
+
+    function sendCurrent() {
+        const text = input.value;
+        if (!text.trim()) return;
+        appendMessage(text, 'user');
+        input.value = '';
+        setTimeout(() => reply(text), 300);
+    }
+
+    sendBtn.addEventListener('click', sendCurrent);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendCurrent(); });
+});
+
 // Tabs hover/click activation for Other Services
 document.addEventListener('DOMContentLoaded', function() {
 	const otherServicesSection = document.querySelector('.other-services');
@@ -153,18 +210,91 @@ document.addEventListener('DOMContentLoaded', function() {
 	});
 });
 
-// Timeline functionality
+// Enhanced Timeline functionality with smooth animations
 document.addEventListener('DOMContentLoaded', function() {
     const timelineSection = document.querySelector('.timeline-section');
     if (!timelineSection) return;
 
+    const timelineHeader = document.querySelector('.timeline-header');
+    const timelineTitle = document.querySelector('.timeline-title');
     const timelineMarkers = Array.from(document.querySelectorAll('.timeline-marker'));
     const timelineCards = Array.from(document.querySelectorAll('.timeline-card'));
     const prevArrow = document.querySelector('.prev-arrow');
     const nextArrow = document.querySelector('.next-arrow');
+    const timelineBar = document.querySelector('.timeline-bar');
 
     let currentIndex = Math.max(0, timelineCards.findIndex(c => c.classList.contains('active')));
     if (currentIndex === -1) currentIndex = 0;
+    let isTimelineInitialized = false;
+
+    // Initialize timeline with smooth entrance animations
+    function initializeTimeline() {
+        if (isTimelineInitialized) return;
+        isTimelineInitialized = true;
+
+        // Animate timeline header entrance
+        if (timelineHeader) {
+            timelineHeader.style.opacity = '0';
+            timelineHeader.style.transform = 'translateY(-30px)';
+            timelineHeader.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            
+            setTimeout(() => {
+                timelineHeader.style.opacity = '1';
+                timelineHeader.style.transform = 'translateY(0)';
+            }, 200);
+        }
+
+        // Animate timeline bar entrance
+        if (timelineBar) {
+            timelineBar.style.opacity = '0';
+            timelineBar.style.transform = 'scaleX(0)';
+            timelineBar.style.transition = 'opacity 0.6s ease, transform 0.8s ease';
+            timelineBar.style.transformOrigin = 'center';
+            
+            setTimeout(() => {
+                timelineBar.style.opacity = '1';
+                timelineBar.style.transform = 'scaleX(1)';
+            }, 600);
+        }
+
+        // Animate markers entrance with stagger
+        timelineMarkers.forEach((marker, index) => {
+            marker.style.opacity = '0';
+            marker.style.transform = 'translateX(-50%) translateY(-20px) scale(0.8)';
+            marker.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            
+            setTimeout(() => {
+                marker.style.opacity = '1';
+                marker.style.transform = 'translateX(-50%) translateY(0) scale(1)';
+            }, 800 + (index * 100));
+        });
+
+        // Animate arrows entrance
+        [prevArrow, nextArrow].forEach((arrow, index) => {
+            if (arrow) {
+                arrow.style.opacity = '0';
+                arrow.style.transform = 'scale(0.8)';
+                arrow.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    arrow.style.opacity = '1';
+                    arrow.style.transform = 'scale(1)';
+                }, 1000 + (index * 100));
+            }
+        });
+
+        // Animate first timeline card entrance
+        if (timelineCards[currentIndex]) {
+            timelineCards[currentIndex].style.opacity = '0';
+            timelineCards[currentIndex].style.transform = 'translateY(30px)';
+            timelineCards[currentIndex].style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            
+            setTimeout(() => {
+                timelineCards[currentIndex].style.opacity = '1';
+                timelineCards[currentIndex].style.transform = 'translateY(0)';
+            }, 1200);
+        }
+    }
 
     // Ensure only current is visible
     timelineCards.forEach((card, i) => {
@@ -177,15 +307,28 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function setActiveMarker(index) {
         timelineMarkers.forEach((m, i) => {
-            m.classList.toggle('active', i === index);
-            m.style.transform = i === index ? 'translateX(-50%) scale(1.08)' : 'translateX(-50%) scale(1)';
+            const isActive = i === index;
+            m.classList.toggle('active', isActive);
+            
+            // Smooth marker animation
+            if (isActive) {
+                m.style.transform = 'translateX(-50%) scale(1.15)';
+                m.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                // Add pulse effect
+                m.style.animation = 'timelineMarkerPulse 0.6s ease-out';
+            } else {
+                m.style.transform = 'translateX(-50%) scale(1)';
+                m.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                m.style.animation = 'none';
+            }
         });
     }
 
     setActiveMarker(currentIndex);
 
     let isAnimating = false;
-    const ENTER_MS = 380;
+    const ENTER_MS = 500;
 
     function animateTo(index) {
         if (isAnimating || index === currentIndex || index < 0 || index >= timelineCards.length) return;
@@ -194,22 +337,33 @@ document.addEventListener('DOMContentLoaded', function() {
         const outgoing = timelineCards[currentIndex];
         const incoming = timelineCards[index];
 
-        // Prepare incoming
+        // Add smooth transition effects
+        timelineTitle.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+        timelineTitle.style.transform = 'scale(0.98)';
+        timelineTitle.style.opacity = '0.8';
+
+        // Prepare incoming card
         incoming.style.display = 'block';
         incoming.style.opacity = '0';
-        incoming.style.transform = 'translateY(16px)';
+        incoming.style.transform = 'translateY(30px) scale(0.95)';
         incoming.style.transition = 'none';
 
-        // Animate
+        // Animate with enhanced easing
         requestAnimationFrame(() => {
-            incoming.style.transition = 'opacity 360ms ease, transform 360ms ease';
-            outgoing.style.transition = 'opacity 320ms ease, transform 320ms ease';
+            incoming.style.transition = 'opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            outgoing.style.transition = 'opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
 
             incoming.style.opacity = '1';
-            incoming.style.transform = 'translateY(0)';
+            incoming.style.transform = 'translateY(0) scale(1)';
 
             outgoing.style.opacity = '0';
-            outgoing.style.transform = 'translateY(-16px)';
+            outgoing.style.transform = 'translateY(-20px) scale(1.02)';
+
+            // Reset title animation
+            setTimeout(() => {
+                timelineTitle.style.transform = 'scale(1)';
+                timelineTitle.style.opacity = '1';
+            }, 200);
 
             setTimeout(() => {
                 // Cleanup
@@ -232,14 +386,62 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Marker click
+    // Enhanced marker click with ripple effect
     timelineMarkers.forEach((marker, index) => {
-        marker.addEventListener('click', () => animateTo(index));
+        marker.addEventListener('click', () => {
+            // Add ripple effect
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(46, 125, 50, 0.3)';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s linear';
+            ripple.style.left = '50%';
+            ripple.style.top = '50%';
+            ripple.style.width = '40px';
+            ripple.style.height = '40px';
+            ripple.style.marginLeft = '-20px';
+            ripple.style.marginTop = '-20px';
+            ripple.style.pointerEvents = 'none';
+            
+            marker.style.position = 'relative';
+            marker.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+            
+            animateTo(index);
+        });
+
+        // Add hover effects
+        marker.addEventListener('mouseenter', () => {
+            if (!marker.classList.contains('active')) {
+                marker.style.transform = 'translateX(-50%) scale(1.05)';
+                marker.style.transition = 'transform 0.2s ease';
+            }
+        });
+
+        marker.addEventListener('mouseleave', () => {
+            if (!marker.classList.contains('active')) {
+                marker.style.transform = 'translateX(-50%) scale(1)';
+            }
+        });
     });
 
-    // Arrows
+    // Enhanced arrow animations
+    function animateArrow(arrow, direction) {
+        arrow.style.transform = `scale(0.9) translateX(${direction === 'prev' ? '-2px' : '2px'})`;
+        arrow.style.transition = 'transform 0.1s ease';
+        
+        setTimeout(() => {
+            arrow.style.transform = 'scale(1) translateX(0)';
+        }, 100);
+    }
+
     if (prevArrow) {
         prevArrow.addEventListener('click', () => {
+            animateArrow(prevArrow, 'prev');
             const newIndex = currentIndex > 0 ? currentIndex - 1 : timelineCards.length - 1;
             animateTo(newIndex);
         });
@@ -247,22 +449,65 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (nextArrow) {
         nextArrow.addEventListener('click', () => {
+            animateArrow(nextArrow, 'next');
             const newIndex = currentIndex < timelineCards.length - 1 ? currentIndex + 1 : 0;
             animateTo(newIndex);
         });
     }
 
-    // Keyboard navigation (only when section focused/hovered)
+    // Keyboard navigation with enhanced feedback
     document.addEventListener('keydown', (e) => {
         if (!(timelineSection.contains(document.activeElement) || timelineSection.matches(':hover'))) return;
+        
         if (e.key === 'ArrowLeft') {
+            e.preventDefault();
             const newIndex = currentIndex > 0 ? currentIndex - 1 : timelineCards.length - 1;
             animateTo(newIndex);
         } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
             const newIndex = currentIndex < timelineCards.length - 1 ? currentIndex + 1 : 0;
             animateTo(newIndex);
         }
     });
+
+    // Auto-play functionality (optional)
+    let autoPlayInterval;
+    let isAutoPlaying = false;
+
+    function startAutoPlay() {
+        if (isAutoPlaying) return;
+        isAutoPlaying = true;
+        autoPlayInterval = setInterval(() => {
+            const newIndex = currentIndex < timelineCards.length - 1 ? currentIndex + 1 : 0;
+            animateTo(newIndex);
+        }, 5000); // Change every 5 seconds
+    }
+
+    function stopAutoPlay() {
+        isAutoPlaying = false;
+        if (autoPlayInterval) {
+            clearInterval(autoPlayInterval);
+        }
+    }
+
+    // Initialize timeline only when it comes into view
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Initialize timeline animations when it comes into view
+                initializeTimeline();
+                startAutoPlay();
+            } else {
+                stopAutoPlay();
+            }
+        });
+    }, { threshold: 0.3 }); // Trigger when 30% of timeline is visible
+
+    observer.observe(timelineSection);
+
+    // Stop auto-play on user interaction
+    timelineSection.addEventListener('click', stopAutoPlay);
+    timelineSection.addEventListener('keydown', stopAutoPlay);
 });
 
 // Contact Page Functionality
