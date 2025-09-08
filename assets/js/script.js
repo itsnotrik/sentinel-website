@@ -1,3 +1,23 @@
+// Animate sections on scroll (fade-in)
+document.addEventListener('DOMContentLoaded', function() {
+    const animatedSections = document.querySelectorAll('section, .hero, .about-header, .about-split, .portfolio-header, .portfolio-grid, .latest-events, .careers-container, .footer-hero, .footer-content, .footer-bottom');
+    animatedSections.forEach(section => {
+        section.classList.add('animate-on-scroll');
+    });
+
+    function revealOnScroll() {
+        animatedSections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                section.classList.add('visible');
+            } else {
+                section.classList.remove('visible');
+            }
+        });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+});
 document.addEventListener('DOMContentLoaded', function() {
     const advantageItems = document.querySelectorAll('.advantage-item');
 

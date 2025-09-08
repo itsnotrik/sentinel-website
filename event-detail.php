@@ -50,13 +50,26 @@ if (!$event) {
 				<p><?php echo htmlspecialchars($para); ?></p>
 			<?php endforeach; ?>
 		</div>
-		<?php if (!empty($event['images'])): ?>
-			<div class="event-gallery">
-				<?php foreach ($event['images'] as $img): ?>
-					<img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($event['title']); ?> image">
+	</section>
+	<section class="latest-events page" style="margin-top: 3rem;">
+		<div class="container">
+			<h2 style="text-align:center;">Other Events</h2>
+			<div class="events-grid">
+				<?php foreach ($events as $e): if ($e['slug'] === $event['slug']) continue; ?>
+					<a href="event-detail.php?slug=<?php echo urlencode($e['slug']); ?>" class="event-item">
+						<div class="event-image">
+							<img src="<?php echo htmlspecialchars($e['image']); ?>" alt="<?php echo htmlspecialchars($e['title']); ?>">
+						</div>
+						<div class="event-info">
+							<h3><?php echo htmlspecialchars($e['title']); ?></h3>
+							<p class="event-date"><?php echo htmlspecialchars($e['date']); ?></p>
+							<p class="event-location"><?php echo htmlspecialchars($e['location']); ?></p>
+							<p class="event-description"><?php echo htmlspecialchars($e['description']); ?></p>
+						</div>
+					</a>
 				<?php endforeach; ?>
 			</div>
-		<?php endif; ?>
+		</div>
 	</section>
 
 	<?php include('includes/footer.php'); ?>

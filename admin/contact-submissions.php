@@ -340,7 +340,6 @@ $contacts = $mysqli->query("SELECT * FROM contact_messages $where_clause ORDER B
     </div>
 </div>
 <script>
-let pendingDeleteForm = null;
 document.querySelectorAll('.delete-form').forEach(function(form) {
         form.addEventListener('submit', function(e) {
                 e.preventDefault();

@@ -43,7 +43,7 @@
             We deploy only <strong>licensed and professionally trained security personnel</strong> to our clients’ premises, providing services such as plant and facility security, advance party area surveys, travel protection, emergency response, personal protection, and event security.
         </p>
         <p class="tagline">Stay Assured</p>
-        <a href="#" class="btn">LEARN MORE</a>
+        <a href="about us.php" class="btn">LEARN MORE</a>
     </div>
 </section>
 <!-- Why Choose Us? Section -->
