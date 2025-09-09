@@ -144,6 +144,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// REMOVE OLD CHATBOT WIDGET
+const oldWidget = document.querySelector('.chatbot-widget');
+if (oldWidget) oldWidget.remove();
+
 // Simple Chatbot Widget
 document.addEventListener('DOMContentLoaded', function() {
     const widget = document.querySelector('.chatbot-widget');
@@ -229,6 +233,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		});
 	});
 });
+
 
 // Enhanced Timeline functionality with smooth animations
 document.addEventListener('DOMContentLoaded', function() {
@@ -656,4 +661,40 @@ function showSuccessMessage() {
     setTimeout(() => {
         successDiv.remove();
     }, 5000);
+}
+
+// Animate 'MEET LEADERSHIP TEAM' header on management page
+if (document.querySelector('.team-header h2')) {
+    const teamHeader = document.querySelector('.team-header h2');
+    teamHeader.style.opacity = '0';
+    teamHeader.style.transform = 'translateY(40px)';
+    setTimeout(() => {
+        teamHeader.style.transition = 'opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1)';
+        teamHeader.style.opacity = '1';
+        teamHeader.style.transform = 'translateY(0)';
+    }, 300);
+}
+
+// Animate 'MEET SENTINEL' header on core team page
+if (document.querySelector('.core-team-header h2')) {
+    const coreHeader = document.querySelector('.core-team-header h2');
+    coreHeader.style.opacity = '0';
+    coreHeader.style.transform = 'translateY(40px)';
+    setTimeout(() => {
+        coreHeader.style.transition = 'opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1)';
+        coreHeader.style.opacity = '1';
+        coreHeader.style.transform = 'translateY(0)';
+    }, 300);
+}
+
+// Animate 'MEET THE DEPARTMENTS' header on core team page
+if (document.querySelector('.departments-header h2')) {
+    const deptHeader = document.querySelector('.departments-header h2');
+    deptHeader.style.opacity = '0';
+    deptHeader.style.transform = 'translateY(40px)';
+    setTimeout(() => {
+        deptHeader.style.transition = 'opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1)';
+        deptHeader.style.opacity = '1';
+        deptHeader.style.transform = 'translateY(0)';
+    }, 300);
 }

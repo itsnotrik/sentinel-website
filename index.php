@@ -6,6 +6,7 @@
     <title>Sentinel Integrated Security Services Inc.</title>
     <link rel="icon" href="assets/images/logo.png" type="image/png">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/chatbot.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
 </head>
@@ -436,6 +437,7 @@
 
 
 <script src="assets/js/script.js"></script>
+<script src="assets/js/chatbot.js"></script>
 
 
     <?php include 'includes/footer.php'; ?>

@@ -270,7 +270,7 @@ header > .contact-info {
     margin-bottom: 3rem;
     color: rgb(77, 250, 42); /* Text fill color */
     -webkit-text-stroke: 2px black; /* Text stroke: width and color */
-    text-stroke: 2px black; /* Optional: non-prefixed version for wider support */
+    text-shadow: 2px black; /* Optional: non-prefixed version for wider support */
     
 }
 
@@ -749,42 +749,191 @@ header > .contact-info {
     }
 }
 
-@media (max-width: 480px) {
-    /* Extra small mobile devices */
-    .hero h1 {
-        font-size: 2rem;
+@media (max-width: 600px) {
+    body {
+        font-size: 0.95rem;
+        padding: 0;
     }
-    
-    .hero .subtitle {
-        font-size: 1.5rem;
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 0.5rem 0.2rem;
     }
-    
-    .hero .description {
-        font-size: 1.1rem;
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: 0;
     }
-    
-    .hero .tagline {
-        font-size: 1.2rem;
-    }
-    
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-    
     .main-nav a {
-        padding: 0.4rem 0.8rem;
-        font-size: 0.8rem;
+        font-size: 1rem;
+        padding: 0.5rem 0.8rem;
     }
-    
-    .chatbot-panel {
-        width: calc(100vw - 20px);
-        right: 10px;
-        bottom: 70px;
+    .logo {
+        position: static;
+        margin: 0 auto 0.5rem auto;
+        left: unset;
+        transform: none;
+        height: 48px;
+        width: 48px;
     }
-    
-    .chatbot-widget {
-        right: 10px;
-        bottom: 10px;
+        /* Homepage Mobile Layout Fixes */
+        .homepage-header-logo {
+            width: 80px !important;
+            height: 80px !important;
+            margin: 0 auto 12px auto !important;
+            display: block !important;
+        }
+        .homepage-header-contact {
+            font-size: 0.95rem !important;
+            text-align: center !important;
+            margin-bottom: 12px !important;
+            line-height: 1.3 !important;
+        }
+        .homepage-header-nav {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin-bottom: 18px !important;
+        }
+        .homepage-header-nav button, .homepage-header-nav a {
+            width: 92vw !important;
+            margin: 0 0 8px 0 !important;
+            font-size: 1.08rem !important;
+            padding: 12px 0 !important;
+            border-radius: 6px !important;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
+        }
+        .homepage-main-title {
+            font-size: 1.6rem !important;
+            text-align: center !important;
+            margin: 32px 0 12px 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            min-height: 80px !important;
+        }
+        .homepage-main-subtitle {
+            font-size: 1.15rem !important;
+            text-align: center !important;
+            margin-bottom: 14px !important;
+        }
+        .homepage-main-section {
+            padding: 22px 10px !important;
+            margin-bottom: 18px !important;
+            background: rgba(0,0,0,0.01) !important;
+            border-radius: 10px !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03) !important;
+        }
+        .homepage-color-block {
+            margin-bottom: 18px !important;
+            border-radius: 10px !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03) !important;
+        }
+        .chatbot-icon {
+            position: fixed !important;
+            bottom: 70px !important;
+            right: 18px !important;
+            width: 44px !important;
+            height: 44px !important;
+            z-index: 100 !important;
+        }
+        /* End Homepage Mobile Layout Fixes */
+    .logo img {
+        height: 32px;
+        width: 32px;
+    }
+    .contact-info {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.9rem;
+        padding: 0.2rem;
+    }
+    .portfolio-container,
+    .team-header,
+    .team-grid,
+    .services-grid,
+    .tabs-container,
+    .footer-content,
+    .footer-hero,
+    .latest-events,
+    .events-grid {
+        padding: 0.5rem !important;
+        margin: 0 !important;
+        max-width: 100vw !important;
+    }
+    .team-grid,
+    .services-grid,
+    .events-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    .team-member,
+    .event-item,
+    .service-card {
+        min-width: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    .member-image,
+    .event-image {
+        height: 180px !important;
+    }
+    .member-name,
+    .event-info {
+        padding: 1rem !important;
+    }
+    .tabs-header {
+        flex-direction: column !important;
+    }
+    .tab-button {
+        padding: 0.7rem !important;
+        font-size: 0.95rem !important;
+    }
+    .footer-bottom {
+        flex-direction: column !important;
+        padding: 1rem !important;
+        text-align: center !important;
+    }
+    .footer-logo img {
+        height: 36px !important;
+    }
+    .footer-certifications img {
+        height: 28px !important;
+    }
+    .popup-content {
+        flex-direction: column !important;
+        max-width: 98vw !important;
+        width: 98vw !important;
+        min-width: 0 !important;
+    }
+    .popup-image {
+        flex: unset !important;
+        padding: 1rem !important;
+        max-height: 180px !important;
+    }
+    .popup-details {
+        padding: 1rem !important;
+    }
+    .close-popup {
+        top: 0.5rem !important;
+        right: 0.5rem !important;
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 1.2rem !important;
+    }
+    .stat-number {
+        font-size: 2rem !important;
+    }
+    .stat-label {
+        font-size: 0.95rem !important;
+    }
+    .other-services h2,
+    .latest-events h2,
+    .team-header h2 {
+        font-size: 1.5rem !important;
     }
 }
 
@@ -1401,20 +1550,10 @@ header > .contact-info {
 }
 
 
-/* Chatbot */
-.chatbot-widget { position: fixed; right: 36px; bottom: 36px; z-index: 3000; }
-.chatbot-toggle { width: 68px; height: 68px; border-radius: 50%; border: none; background: #2E7D32; color: #fff; box-shadow: 0 10px 28px rgba(0,0,0,.25); cursor: pointer; font-size: 1.45rem; display: flex; align-items: center; justify-content: center; }
-.chatbot-panel { position: absolute; right: 0; bottom: 84px; width: 380px; max-height: 65vh; background: #ffffff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; box-shadow: 0 14px 36px rgba(0,0,0,.2); overflow: hidden; display: none; }
-.chatbot-header { background: #2E7D32; color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
-.chatbot-title { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-.chatbot-close { background: transparent; border: none; color: #fff; font-size: 1.25rem; cursor: pointer; }
-.chatbot-messages { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 44vh; overflow-y: auto; }
-.chatbot-msg { padding: 10px 12px; border-radius: 10px; font-size: .95rem; line-height: 1.4; }
-.chatbot-msg.bot { background: #f2f7f3; color: #1b1b1b; align-self: flex-start; }
-.chatbot-msg.user { background: #2E7D32; color: #fff; align-self: flex-end; }
-.chatbot-input-row { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #eee; background: #fff; }
-.chatbot-input { flex: 1; border: 1px solid #ddd; border-radius: 999px; padding: 10px 12px; outline: none; }
-.chatbot-send { background: #2E7D32; color: #fff; border: none; border-radius: 999px; padding: 0 14px; cursor: pointer; }
+/* REMOVE OLD CHATBOT STYLES */
+.chatbot-widget, .chatbot-toggle, .chatbot-panel, .chatbot-header, .chatbot-title, .chatbot-close, .chatbot-messages, .chatbot-msg, .chatbot-msg.bot, .chatbot-msg.user, .chatbot-input-row, .chatbot-input, .chatbot-send {
+    display: none !important;
+}
 
 /* Management Team Section */
 .management-team {

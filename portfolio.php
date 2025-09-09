@@ -49,6 +49,26 @@
                     </div>
                 </div>
             </div>
+                <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="assets/images/portfolio/steel-asia.jpg" alt="STEELASIA">
+                        <div class="logo-text">
+                            <h3>STEELASIA</h3>
+                        </div>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>STEELASIA</h3>
+                        <p>Industrial security solutions for steel manufacturing facilities, providing specialized protection for heavy machinery, raw materials, and personnel safety.</p>
+                        <div class="service-tags">
+                            <span>Industrial Security</span>
+                            <span>Asset Protection</span>
+                            <span>Safety Management</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
 
             <div class="flip-card">
                 <div class="flip-card-inner">
@@ -364,6 +384,107 @@
                         </div>
                     </div>
                 </div>
+                    <!-- NEW ITEMS START -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="assets/images/portfolio/security.png" alt="Security Guard">
+                                <div class="logo-text">
+                                    <h3>Security Guard Services</h3>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Security Guard Services</h3>
+                                <p>Deployment of licensed security personnel for commercial, residential, and industrial clients, ensuring safety and order at all times.</p>
+                                <div class="service-tags">
+                                    <span>Licensed Personnel</span>
+                                    <span>24/7 Coverage</span>
+                                    <span>Site Patrol</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="assets/images/portfolio/asset-protection.jpg" alt="Asset Protection">
+                                <div class="logo-text">
+                                    <h3>Asset Protection</h3>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Asset Protection</h3>
+                                <p>Specialized security for high-value assets, including cash, equipment, and confidential documents, with risk mitigation strategies.</p>
+                                <div class="service-tags">
+                                    <span>Risk Mitigation</span>
+                                    <span>Confidentiality</span>
+                                    <span>Asset Tracking</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="assets/images/portfolio/licensed-security-personnel.jpg" alt="Licensed Security Personnel">
+                                <div class="logo-text">
+                                    <h3>Licensed Security Personnel</h3>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Licensed Security Personnel</h3>
+                                <p>Provision of highly trained and licensed security guards for various industries, ensuring compliance with government regulations.</p>
+                                <div class="service-tags">
+                                    <span>Government Compliant</span>
+                                    <span>Industry Trained</span>
+                                    <span>Professional Service</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="assets/images/portfolio/security-management.jpg" alt="Security Management">
+                                <div class="logo-text">
+                                    <h3>Security Management</h3>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Security Management</h3>
+                                <p>Comprehensive management of security operations, including personnel scheduling, site audits, and incident reporting.</p>
+                                <div class="service-tags">
+                                    <span>Site Audits</span>
+                                    <span>Incident Reporting</span>
+                                    <span>Personnel Scheduling</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="assets/images/portfolio/hr.jpg" alt="HR Support">
+                                <div class="logo-text">
+                                    <h3>HR Support Services</h3>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>HR Support Services</h3>
+                                <p>Human resource support for security personnel, including recruitment, training, payroll, and benefits administration.</p>
+                                <div class="service-tags">
+                                    <span>Recruitment</span>
+                                    <span>Training</span>
+                                    <span>Payroll & Benefits</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- NEW ITEMS END -->
                 
                 <div class="flip-card">
                     <div class="flip-card-inner">

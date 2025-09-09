@@ -373,11 +373,16 @@ header {
 .core-team-header h2 {
     font-size: 2.5rem;
     color: #333;
+    background: #fff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+    border-radius: 10px !important;
 }
 
 .core-team-header h2 span {
     background: #2E7D32;
     color: #fff;
+    color: #222 !important;
+    font-weight: 700 !important;
     padding: 0.3rem 1rem;
     border-radius: 5px;
     font-size: 1.2rem;
@@ -655,4 +660,31 @@ header {
     .departments-grid {
         grid-template-columns: 1fr;
     }
+        .core-team-header {
+            margin-top: 2.5rem !important;
+            padding-top: 1.5rem !important;
+        }
+        .core-team-header h2 {
+            font-size: 2rem !important;
+            margin-top: 0 !important;
+            padding-top: 0.5rem !important;
+        }
+            .core-team .team-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.2rem !important;
+                max-width: 98vw !important;
+                margin: 0 auto !important;
+            }
+            .core-team .team-member {
+                min-width: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+}
+
+/* Initial styles for animated headers */
+.core-team-header h2,
+.departments-header h2 {
+    opacity: 0;
+    transform: translateY(40px);
 }
